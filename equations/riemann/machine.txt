@@ -1,0 +1,464 @@
+# The Riemann hypothesis (via the Davis-Matiyasevich-Robinson criterion).
+# Register machine; starts at line 0 with all registers 0; halts iff the conjecture is false.
+# registers: n dl Lc F k F2 A q r n2 B x y lhs rhs E two ep eq er em tmp0 tmp1 tmp2 tmp3 tmp4
+
+  0: DEC n -> 0 | 1
+  1: INC n -> 2
+  2: DEC dl -> 2 | 3
+  3: INC dl -> 4
+  4: DEC Lc -> 4 | 5
+  5: INC Lc -> 6
+  6: DEC F -> 6 | 7   ; next_n
+  7: INC F -> 8
+  8: DEC k -> 8 | 9
+  9: INC k -> 10
+ 10: DEC dl -> 11 | 13   ; fact
+ 11: INC tmp0 -> 12
+ 12: INC tmp2 -> 10
+ 13: DEC tmp2 -> 14 | 15
+ 14: INC dl -> 13
+ 15: DEC k -> 16 | 18
+ 16: INC tmp1 -> 17
+ 17: INC tmp2 -> 15
+ 18: DEC tmp2 -> 19 | 20
+ 19: INC k -> 18
+ 20: DEC tmp1 -> 21 | 23
+ 21: DEC tmp0 -> 20 | 22
+ 22: DEC tmp1 -> 22 | 39
+ 23: DEC tmp0 -> 23 | 24
+ 24: DEC k -> 25 | 27
+ 25: INC tmp1 -> 26
+ 26: INC tmp2 -> 24
+ 27: DEC tmp2 -> 28 | 29
+ 28: INC k -> 27
+ 29: DEC tmp1 -> 30 | 35
+ 30: DEC F -> 31 | 33
+ 31: INC tmp0 -> 32
+ 32: INC tmp2 -> 30
+ 33: DEC tmp2 -> 34 | 29
+ 34: INC F -> 33
+ 35: DEC F -> 35 | 36
+ 36: DEC tmp0 -> 37 | 38
+ 37: INC F -> 36
+ 38: INC k -> 10
+ 39: DEC F -> 40 | 42   ; fact_done
+ 40: INC tmp0 -> 41
+ 41: INC tmp1 -> 39
+ 42: DEC tmp1 -> 43 | 44
+ 43: INC F -> 42
+ 44: DEC F -> 45 | 47
+ 45: INC tmp0 -> 46
+ 46: INC tmp1 -> 44
+ 47: DEC tmp1 -> 48 | 49
+ 48: INC F -> 47
+ 49: DEC F2 -> 49 | 50
+ 50: DEC tmp0 -> 51 | 52
+ 51: INC F2 -> 50
+ 52: DEC A -> 52 | 53
+ 53: DEC k -> 53 | 54
+ 54: INC k -> 55
+ 55: DEC dl -> 56 | 58   ; sum
+ 56: INC tmp0 -> 57
+ 57: INC tmp2 -> 55
+ 58: DEC tmp2 -> 59 | 60
+ 59: INC dl -> 58
+ 60: DEC k -> 61 | 63
+ 61: INC tmp1 -> 62
+ 62: INC tmp2 -> 60
+ 63: DEC tmp2 -> 64 | 65
+ 64: INC k -> 63
+ 65: DEC tmp1 -> 66 | 68
+ 66: DEC tmp0 -> 65 | 67
+ 67: DEC tmp1 -> 67 | 107
+ 68: DEC tmp0 -> 68 | 69
+ 69: DEC F2 -> 70 | 72
+ 70: INC tmp0 -> 71
+ 71: INC tmp4 -> 69
+ 72: DEC tmp4 -> 73 | 74
+ 73: INC F2 -> 72
+ 74: DEC k -> 75 | 77
+ 75: INC tmp3 -> 76
+ 76: INC tmp4 -> 74
+ 77: DEC tmp4 -> 78 | 79
+ 78: INC k -> 77
+ 79: DEC tmp3 -> 80 | 82
+ 80: DEC tmp0 -> 81 | 84
+ 81: INC tmp2 -> 79
+ 82: INC tmp1 -> 83
+ 83: DEC tmp2 -> 83 | 74
+ 84: DEC tmp2 -> 85 | 86
+ 85: INC tmp0 -> 84
+ 86: DEC tmp3 -> 86 | 87
+ 87: DEC q -> 87 | 88
+ 88: DEC tmp1 -> 89 | 90
+ 89: INC q -> 88
+ 90: DEC r -> 90 | 91
+ 91: DEC tmp0 -> 92 | 93
+ 92: INC r -> 91
+ 93: DEC A -> 94 | 96
+ 94: INC tmp0 -> 95
+ 95: INC tmp1 -> 93
+ 96: DEC tmp1 -> 97 | 98
+ 97: INC A -> 96
+ 98: DEC q -> 99 | 101
+ 99: INC tmp0 -> 100
+100: INC tmp1 -> 98
+101: DEC tmp1 -> 102 | 103
+102: INC q -> 101
+103: DEC A -> 103 | 104
+104: DEC tmp0 -> 105 | 106
+105: INC A -> 104
+106: INC k -> 55
+107: DEC n -> 108 | 110   ; sum_done
+108: INC tmp1 -> 109
+109: INC tmp2 -> 107
+110: DEC tmp2 -> 111 | 112
+111: INC n -> 110
+112: DEC tmp1 -> 113 | 118
+113: DEC n -> 114 | 116
+114: INC tmp0 -> 115
+115: INC tmp2 -> 113
+116: DEC tmp2 -> 117 | 112
+117: INC n -> 116
+118: DEC n2 -> 118 | 119
+119: DEC tmp0 -> 120 | 121
+120: INC n2 -> 119
+121: DEC F -> 122 | 124
+122: INC tmp1 -> 123
+123: INC tmp2 -> 121
+124: DEC tmp2 -> 125 | 126
+125: INC F -> 124
+126: DEC tmp1 -> 127 | 132
+127: DEC n2 -> 128 | 130
+128: INC tmp0 -> 129
+129: INC tmp2 -> 127
+130: DEC tmp2 -> 131 | 126
+131: INC n2 -> 130
+132: DEC B -> 132 | 133
+133: DEC tmp0 -> 134 | 135
+134: INC B -> 133
+135: DEC A -> 136 | 138
+136: INC tmp1 -> 137
+137: INC tmp2 -> 135
+138: DEC tmp2 -> 139 | 140
+139: INC A -> 138
+140: DEC tmp1 -> 141 | 146
+141: DEC A -> 142 | 144
+142: INC tmp0 -> 143
+143: INC tmp2 -> 141
+144: DEC tmp2 -> 145 | 140
+145: INC A -> 144
+146: DEC x -> 146 | 147
+147: DEC tmp0 -> 148 | 149
+148: INC x -> 147
+149: DEC B -> 150 | 152
+150: INC tmp1 -> 151
+151: INC tmp2 -> 149
+152: DEC tmp2 -> 153 | 154
+153: INC B -> 152
+154: DEC tmp1 -> 155 | 160
+155: DEC B -> 156 | 158
+156: INC tmp0 -> 157
+157: INC tmp2 -> 155
+158: DEC tmp2 -> 159 | 154
+159: INC B -> 158
+160: DEC y -> 160 | 161
+161: DEC tmp0 -> 162 | 163
+162: INC y -> 161
+163: DEC x -> 164 | 166
+164: INC tmp0 -> 165
+165: INC tmp1 -> 163
+166: DEC tmp1 -> 167 | 168
+167: INC x -> 166
+168: DEC y -> 169 | 171
+169: INC tmp0 -> 170
+170: INC tmp1 -> 168
+171: DEC tmp1 -> 172 | 173
+172: INC y -> 171
+173: DEC lhs -> 173 | 174
+174: DEC tmp0 -> 175 | 176
+175: INC lhs -> 174
+176: DEC n -> 177 | 179
+177: INC tmp1 -> 178
+178: INC tmp2 -> 176
+179: DEC tmp2 -> 180 | 181
+180: INC n -> 179
+181: DEC tmp1 -> 182 | 187
+182: DEC n2 -> 183 | 185
+183: INC tmp0 -> 184
+184: INC tmp2 -> 182
+185: DEC tmp2 -> 186 | 181
+186: INC n2 -> 185
+187: DEC x -> 187 | 188
+188: DEC tmp0 -> 189 | 190
+189: INC x -> 188
+190: DEC y -> 190 | 191
+191: INC y -> 192
+192: INC y -> 193
+193: INC y -> 194
+194: INC y -> 195
+195: INC y -> 196
+196: INC y -> 197
+197: INC y -> 198
+198: INC y -> 199
+199: INC y -> 200
+200: INC y -> 201
+201: INC y -> 202
+202: INC y -> 203
+203: DEC y -> 204 | 206
+204: INC tmp1 -> 205
+205: INC tmp2 -> 203
+206: DEC tmp2 -> 207 | 208
+207: INC y -> 206
+208: DEC tmp1 -> 209 | 214
+209: DEC y -> 210 | 212
+210: INC tmp0 -> 211
+211: INC tmp2 -> 209
+212: DEC tmp2 -> 213 | 208
+213: INC y -> 212
+214: DEC y -> 214 | 215
+215: DEC tmp0 -> 216 | 217
+216: INC y -> 215
+217: DEC y -> 218 | 220
+218: INC tmp1 -> 219
+219: INC tmp2 -> 217
+220: DEC tmp2 -> 221 | 222
+221: INC y -> 220
+222: DEC tmp1 -> 223 | 228
+223: DEC x -> 224 | 226
+224: INC tmp0 -> 225
+225: INC tmp2 -> 223
+226: DEC tmp2 -> 227 | 222
+227: INC x -> 226
+228: DEC x -> 228 | 229
+229: DEC tmp0 -> 230 | 231
+230: INC x -> 229
+231: DEC F -> 232 | 234
+232: INC tmp1 -> 233
+233: INC tmp2 -> 231
+234: DEC tmp2 -> 235 | 236
+235: INC F -> 234
+236: DEC tmp1 -> 237 | 242
+237: DEC F -> 238 | 240
+238: INC tmp0 -> 239
+239: INC tmp2 -> 237
+240: DEC tmp2 -> 241 | 236
+241: INC F -> 240
+242: DEC y -> 242 | 243
+243: DEC tmp0 -> 244 | 245
+244: INC y -> 243
+245: DEC y -> 246 | 248
+246: INC tmp1 -> 247
+247: INC tmp2 -> 245
+248: DEC tmp2 -> 249 | 250
+249: INC y -> 248
+250: DEC tmp1 -> 251 | 256
+251: DEC x -> 252 | 254
+252: INC tmp0 -> 253
+253: INC tmp2 -> 251
+254: DEC tmp2 -> 255 | 250
+255: INC x -> 254
+256: DEC x -> 256 | 257
+257: DEC tmp0 -> 258 | 259
+258: INC x -> 257
+259: DEC B -> 260 | 262
+260: INC tmp1 -> 261
+261: INC tmp2 -> 259
+262: DEC tmp2 -> 263 | 264
+263: INC B -> 262
+264: DEC tmp1 -> 265 | 270
+265: DEC A -> 266 | 268
+266: INC tmp0 -> 267
+267: INC tmp2 -> 265
+268: DEC tmp2 -> 269 | 264
+269: INC A -> 268
+270: DEC y -> 270 | 271
+271: DEC tmp0 -> 272 | 273
+272: INC y -> 271
+273: DEC y -> 274 | 276
+274: INC tmp0 -> 275
+275: INC tmp1 -> 273
+276: DEC tmp1 -> 277 | 278
+277: INC y -> 276
+278: DEC y -> 279 | 281
+279: INC tmp0 -> 280
+280: INC tmp1 -> 278
+281: DEC tmp1 -> 282 | 283
+282: INC y -> 281
+283: DEC y -> 283 | 284
+284: DEC tmp0 -> 285 | 286
+285: INC y -> 284
+286: DEC x -> 287 | 289
+287: INC tmp0 -> 288
+288: INC tmp1 -> 286
+289: DEC tmp1 -> 290 | 291
+290: INC x -> 289
+291: DEC y -> 292 | 294
+292: INC tmp0 -> 293
+293: INC tmp1 -> 291
+294: DEC tmp1 -> 295 | 296
+295: INC y -> 294
+296: DEC rhs -> 296 | 297
+297: DEC tmp0 -> 298 | 299
+298: INC rhs -> 297
+299: DEC lhs -> 300 | 302
+300: INC tmp0 -> 301
+301: INC tmp2 -> 299
+302: DEC tmp2 -> 303 | 304
+303: INC lhs -> 302
+304: DEC rhs -> 305 | 307
+305: INC tmp1 -> 306
+306: INC tmp2 -> 304
+307: DEC tmp2 -> 308 | 309
+308: INC rhs -> 307
+309: DEC tmp1 -> 310 | 312
+310: DEC tmp0 -> 309 | 311
+311: DEC tmp1 -> 311 | 313
+312: DEC tmp0 -> 312 | 438
+313: DEC E -> 313 | 314   ; ok
+314: INC E -> 315
+315: DEC two -> 315 | 316
+316: INC two -> 317
+317: INC two -> 318
+318: DEC n -> 319 | 321
+319: INC tmp0 -> 320
+320: INC tmp2 -> 318
+321: DEC tmp2 -> 322 | 323
+322: INC n -> 321
+323: DEC two -> 324 | 326
+324: INC tmp1 -> 325
+325: INC tmp2 -> 323
+326: DEC tmp2 -> 327 | 328
+327: INC two -> 326
+328: DEC tmp1 -> 329 | 331
+329: DEC tmp0 -> 328 | 330
+330: DEC tmp1 -> 330 | 409
+331: DEC tmp0 -> 331 | 332
+332: DEC ep -> 332 | 333
+333: INC ep -> 334
+334: INC ep -> 335
+335: DEC n -> 336 | 338   ; eta_find_1
+336: INC tmp0 -> 337
+337: INC tmp4 -> 335
+338: DEC tmp4 -> 339 | 340
+339: INC n -> 338
+340: DEC ep -> 341 | 343
+341: INC tmp3 -> 342
+342: INC tmp4 -> 340
+343: DEC tmp4 -> 344 | 345
+344: INC ep -> 343
+345: DEC tmp3 -> 346 | 348
+346: DEC tmp0 -> 347 | 350
+347: INC tmp2 -> 345
+348: INC tmp1 -> 349
+349: DEC tmp2 -> 349 | 340
+350: DEC tmp2 -> 351 | 352
+351: INC tmp0 -> 350
+352: DEC tmp3 -> 352 | 353
+353: DEC eq -> 353 | 354
+354: DEC tmp1 -> 355 | 356
+355: INC eq -> 354
+356: DEC er -> 356 | 357
+357: DEC tmp0 -> 358 | 359
+358: INC er -> 357
+359: DEC er -> 360 | 362
+360: INC er -> 361
+361: INC ep -> 335
+362: DEC em -> 362 | 363   ; eta_found_2
+363: DEC n -> 364 | 366
+364: INC em -> 365
+365: INC tmp0 -> 363
+366: DEC tmp0 -> 367 | 368
+367: INC n -> 366
+368: DEC em -> 369 | 371   ; eta_div_3
+369: INC tmp0 -> 370
+370: INC tmp4 -> 368
+371: DEC tmp4 -> 372 | 373
+372: INC em -> 371
+373: DEC ep -> 374 | 376
+374: INC tmp3 -> 375
+375: INC tmp4 -> 373
+376: DEC tmp4 -> 377 | 378
+377: INC ep -> 376
+378: DEC tmp3 -> 379 | 381
+379: DEC tmp0 -> 380 | 383
+380: INC tmp2 -> 378
+381: INC tmp1 -> 382
+382: DEC tmp2 -> 382 | 373
+383: DEC tmp2 -> 384 | 385
+384: INC tmp0 -> 383
+385: DEC tmp3 -> 385 | 386
+386: DEC eq -> 386 | 387
+387: DEC tmp1 -> 388 | 389
+388: INC eq -> 387
+389: DEC er -> 389 | 390
+390: DEC tmp0 -> 391 | 392
+391: INC er -> 390
+392: DEC er -> 393 | 397
+393: INC er -> 394
+394: DEC em -> 395 | 395
+395: DEC em -> 396 | 403
+396: INC em -> 409
+397: DEC em -> 397 | 398   ; eta_divok_4
+398: DEC eq -> 399 | 401
+399: INC em -> 400
+400: INC tmp0 -> 398
+401: DEC tmp0 -> 402 | 368
+402: INC eq -> 401
+403: DEC E -> 403 | 404   ; eta_setp_5
+404: DEC ep -> 405 | 407
+405: INC E -> 406
+406: INC tmp0 -> 404
+407: DEC tmp0 -> 408 | 409
+408: INC ep -> 407
+409: DEC E -> 410 | 412   ; eta_done_0
+410: INC tmp1 -> 411
+411: INC tmp2 -> 409
+412: DEC tmp2 -> 413 | 414
+413: INC E -> 412
+414: DEC tmp1 -> 415 | 420
+415: DEC Lc -> 416 | 418
+416: INC tmp0 -> 417
+417: INC tmp2 -> 415
+418: DEC tmp2 -> 419 | 414
+419: INC Lc -> 418
+420: DEC Lc -> 420 | 421
+421: DEC tmp0 -> 422 | 423
+422: INC Lc -> 421
+423: DEC Lc -> 424 | 426
+424: INC tmp1 -> 425
+425: INC tmp2 -> 423
+426: DEC tmp2 -> 427 | 428
+427: INC Lc -> 426
+428: DEC tmp1 -> 429 | 434
+429: DEC dl -> 430 | 432
+430: INC tmp0 -> 431
+431: INC tmp2 -> 429
+432: DEC tmp2 -> 433 | 428
+433: INC dl -> 432
+434: DEC dl -> 434 | 435
+435: DEC tmp0 -> 436 | 437
+436: INC dl -> 435
+437: INC n -> 6
+438: DEC n -> 438 | 439
+439: DEC dl -> 439 | 440
+440: DEC Lc -> 440 | 441
+441: DEC F -> 441 | 442
+442: DEC k -> 442 | 443
+443: DEC F2 -> 443 | 444
+444: DEC A -> 444 | 445
+445: DEC q -> 445 | 446
+446: DEC r -> 446 | 447
+447: DEC n2 -> 447 | 448
+448: DEC B -> 448 | 449
+449: DEC x -> 449 | 450
+450: DEC y -> 450 | 451
+451: DEC lhs -> 451 | 452
+452: DEC rhs -> 452 | 453
+453: DEC E -> 453 | 454
+454: DEC two -> 454 | 455
+455: DEC ep -> 455 | 456
+456: DEC eq -> 456 | 457
+457: DEC er -> 457 | 458
+458: DEC em -> 458 | 459
+459: HALT

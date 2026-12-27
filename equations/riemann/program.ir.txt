@@ -1,0 +1,69 @@
+# The Riemann hypothesis (via the Davis-Matiyasevich-Robinson criterion).
+# halts iff the conjecture is false
+
+    set n 1
+    set dl 1
+    set Lc 1
+next_n:
+    set F 1
+    set k 1
+fact:
+    jlt dl k fact_done
+    mul F F k
+    inc k
+    goto fact
+fact_done:
+    add F2 F F
+    set A 0
+    set k 1
+sum:
+    jlt dl k sum_done
+    divmod q r F2 k
+    add A A q
+    inc k
+    goto sum
+sum_done:
+    mul n2 n n
+    mul B n2 F
+    mul x A A
+    mul y B B
+    add lhs x y
+    mul x n2 n
+    set y 12
+    mul y y y
+    mul x x y
+    mul y F F
+    mul x x y
+    mul y A B
+    add y y y
+    add rhs x y
+    jlt lhs rhs ok
+    halt
+ok:
+    set E 1
+    set two 2
+    jlt n two eta_done_0
+    set ep 2
+eta_find_1:
+    divmod eq er n ep
+    jz er eta_found_2
+    inc ep
+    goto eta_find_1
+eta_found_2:
+    copy em n
+eta_div_3:
+    divmod eq er em ep
+    jz er eta_divok_4
+    dec em
+    jz em eta_setp_5
+    goto eta_done_0
+eta_divok_4:
+    copy em eq
+    goto eta_div_3
+eta_setp_5:
+    copy E ep
+eta_done_0:
+    mul Lc Lc E
+    mul dl dl Lc
+    inc n
+    goto next_n

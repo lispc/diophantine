@@ -1,0 +1,29 @@
+{
+  "statement": "Goldbach's conjecture: every even integer N >= 4 is the sum of two primes.",
+  "machine": {
+    "lines": 213,
+    "registers": 14,
+    "inc_lines": 101,
+    "dec_lines": 111
+  },
+  "layer1_exponential": {
+    "unknowns": 498,
+    "equations": 158,
+    "exponential_relations": 2,
+    "dominations": 799
+  },
+  "polynomial_compact": {
+    "equations": 290,
+    "unknowns": 680,
+    "max_equation_degree": 800,
+    "single_polynomial_degree": 1600,
+    "total_terms": 2986
+  },
+  "polynomial_degree8": {
+    "equations": 1886,
+    "unknowns": 2276,
+    "max_equation_degree": 4,
+    "single_polynomial_degree": 8,
+    "total_terms": 6178
+  }
+}

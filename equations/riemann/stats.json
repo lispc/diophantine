@@ -1,0 +1,29 @@
+{
+  "statement": "The Riemann hypothesis (via the Davis-Matiyasevich-Robinson criterion).",
+  "machine": {
+    "lines": 460,
+    "registers": 26,
+    "inc_lines": 222,
+    "dec_lines": 237
+  },
+  "layer1_exponential": {
+    "unknowns": 1045,
+    "equations": 320,
+    "exponential_relations": 2,
+    "dominations": 1707
+  },
+  "polynomial_compact": {
+    "equations": 452,
+    "unknowns": 1227,
+    "max_equation_degree": 1708,
+    "single_polynomial_degree": 3416,
+    "total_terms": 5806
+  },
+  "polynomial_degree8": {
+    "equations": 3864,
+    "unknowns": 4639,
+    "max_equation_degree": 4,
+    "single_polynomial_degree": 8,
+    "total_terms": 12630
+  }
+}

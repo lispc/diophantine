@@ -1,0 +1,217 @@
+# Goldbach's conjecture: every even integer N >= 4 is the sum of two primes.
+# Register machine; starts at line 0 with all registers 0; halts iff the conjecture is false.
+# registers: N P P2 Q two pd pd2 pq pr tmp0 tmp1 tmp2 tmp3 tmp4
+
+  0: DEC N -> 0 | 1
+  1: INC N -> 2
+  2: INC N -> 3
+  3: INC N -> 4
+  4: INC N -> 5
+  5: DEC P -> 5 | 6   ; next_N
+  6: INC P -> 7
+  7: INC P -> 8
+  8: DEC P -> 9 | 11   ; try_p
+  9: INC tmp0 -> 10
+ 10: INC tmp1 -> 8
+ 11: DEC tmp1 -> 12 | 13
+ 12: INC P -> 11
+ 13: DEC P -> 14 | 16
+ 14: INC tmp0 -> 15
+ 15: INC tmp1 -> 13
+ 16: DEC tmp1 -> 17 | 18
+ 17: INC P -> 16
+ 18: DEC P2 -> 18 | 19
+ 19: DEC tmp0 -> 20 | 21
+ 20: INC P2 -> 19
+ 21: DEC N -> 22 | 24
+ 22: INC tmp0 -> 23
+ 23: INC tmp2 -> 21
+ 24: DEC tmp2 -> 25 | 26
+ 25: INC N -> 24
+ 26: DEC P2 -> 27 | 29
+ 27: INC tmp1 -> 28
+ 28: INC tmp2 -> 26
+ 29: DEC tmp2 -> 30 | 31
+ 30: INC P2 -> 29
+ 31: DEC tmp1 -> 32 | 34
+ 32: DEC tmp0 -> 31 | 33
+ 33: DEC tmp1 -> 33 | 203
+ 34: DEC tmp0 -> 34 | 35
+ 35: DEC N -> 36 | 38
+ 36: INC tmp0 -> 37
+ 37: INC tmp2 -> 35
+ 38: DEC tmp2 -> 39 | 40
+ 39: INC N -> 38
+ 40: DEC P -> 41 | 43
+ 41: INC tmp1 -> 42
+ 42: INC tmp2 -> 40
+ 43: DEC tmp2 -> 44 | 45
+ 44: INC P -> 43
+ 45: DEC tmp1 -> 46 | 47
+ 46: DEC tmp0 -> 45 | 45
+ 47: DEC Q -> 47 | 48
+ 48: DEC tmp0 -> 49 | 50
+ 49: INC Q -> 48
+ 50: DEC two -> 50 | 51
+ 51: INC two -> 52
+ 52: INC two -> 53
+ 53: DEC P -> 54 | 56
+ 54: INC tmp0 -> 55
+ 55: INC tmp2 -> 53
+ 56: DEC tmp2 -> 57 | 58
+ 57: INC P -> 56
+ 58: DEC two -> 59 | 61
+ 59: INC tmp1 -> 60
+ 60: INC tmp2 -> 58
+ 61: DEC tmp2 -> 62 | 63
+ 62: INC two -> 61
+ 63: DEC tmp1 -> 64 | 66
+ 64: DEC tmp0 -> 63 | 65
+ 65: DEC tmp1 -> 65 | 200
+ 66: DEC tmp0 -> 66 | 67
+ 67: DEC pd -> 67 | 68
+ 68: INC pd -> 69
+ 69: INC pd -> 70
+ 70: DEC pd -> 71 | 73   ; prime_loop_0
+ 71: INC tmp1 -> 72
+ 72: INC tmp2 -> 70
+ 73: DEC tmp2 -> 74 | 75
+ 74: INC pd -> 73
+ 75: DEC tmp1 -> 76 | 81
+ 76: DEC pd -> 77 | 79
+ 77: INC tmp0 -> 78
+ 78: INC tmp2 -> 76
+ 79: DEC tmp2 -> 80 | 75
+ 80: INC pd -> 79
+ 81: DEC pd2 -> 81 | 82
+ 82: DEC tmp0 -> 83 | 84
+ 83: INC pd2 -> 82
+ 84: DEC P -> 85 | 87
+ 85: INC tmp0 -> 86
+ 86: INC tmp2 -> 84
+ 87: DEC tmp2 -> 88 | 89
+ 88: INC P -> 87
+ 89: DEC pd2 -> 90 | 92
+ 90: INC tmp1 -> 91
+ 91: INC tmp2 -> 89
+ 92: DEC tmp2 -> 93 | 94
+ 93: INC pd2 -> 92
+ 94: DEC tmp1 -> 95 | 97
+ 95: DEC tmp0 -> 94 | 96
+ 96: DEC tmp1 -> 96 | 125
+ 97: DEC tmp0 -> 97 | 98
+ 98: DEC P -> 99 | 101
+ 99: INC tmp0 -> 100
+100: INC tmp4 -> 98
+101: DEC tmp4 -> 102 | 103
+102: INC P -> 101
+103: DEC pd -> 104 | 106
+104: INC tmp3 -> 105
+105: INC tmp4 -> 103
+106: DEC tmp4 -> 107 | 108
+107: INC pd -> 106
+108: DEC tmp3 -> 109 | 111
+109: DEC tmp0 -> 110 | 113
+110: INC tmp2 -> 108
+111: INC tmp1 -> 112
+112: DEC tmp2 -> 112 | 103
+113: DEC tmp2 -> 114 | 115
+114: INC tmp0 -> 113
+115: DEC tmp3 -> 115 | 116
+116: DEC pq -> 116 | 117
+117: DEC tmp1 -> 118 | 119
+118: INC pq -> 117
+119: DEC pr -> 119 | 120
+120: DEC tmp0 -> 121 | 122
+121: INC pr -> 120
+122: DEC pr -> 123 | 200
+123: INC pr -> 124
+124: INC pd -> 70
+125: DEC two -> 125 | 126   ; p_is_prime
+126: INC two -> 127
+127: INC two -> 128
+128: DEC Q -> 129 | 131
+129: INC tmp0 -> 130
+130: INC tmp2 -> 128
+131: DEC tmp2 -> 132 | 133
+132: INC Q -> 131
+133: DEC two -> 134 | 136
+134: INC tmp1 -> 135
+135: INC tmp2 -> 133
+136: DEC tmp2 -> 137 | 138
+137: INC two -> 136
+138: DEC tmp1 -> 139 | 141
+139: DEC tmp0 -> 138 | 140
+140: DEC tmp1 -> 140 | 200
+141: DEC tmp0 -> 141 | 142
+142: DEC pd -> 142 | 143
+143: INC pd -> 144
+144: INC pd -> 145
+145: DEC pd -> 146 | 148   ; prime_loop_2
+146: INC tmp1 -> 147
+147: INC tmp2 -> 145
+148: DEC tmp2 -> 149 | 150
+149: INC pd -> 148
+150: DEC tmp1 -> 151 | 156
+151: DEC pd -> 152 | 154
+152: INC tmp0 -> 153
+153: INC tmp2 -> 151
+154: DEC tmp2 -> 155 | 150
+155: INC pd -> 154
+156: DEC pd2 -> 156 | 157
+157: DEC tmp0 -> 158 | 159
+158: INC pd2 -> 157
+159: DEC Q -> 160 | 162
+160: INC tmp0 -> 161
+161: INC tmp2 -> 159
+162: DEC tmp2 -> 163 | 164
+163: INC Q -> 162
+164: DEC pd2 -> 165 | 167
+165: INC tmp1 -> 166
+166: INC tmp2 -> 164
+167: DEC tmp2 -> 168 | 169
+168: INC pd2 -> 167
+169: DEC tmp1 -> 170 | 172
+170: DEC tmp0 -> 169 | 171
+171: DEC tmp1 -> 171 | 201
+172: DEC tmp0 -> 172 | 173
+173: DEC Q -> 174 | 176
+174: INC tmp0 -> 175
+175: INC tmp4 -> 173
+176: DEC tmp4 -> 177 | 178
+177: INC Q -> 176
+178: DEC pd -> 179 | 181
+179: INC tmp3 -> 180
+180: INC tmp4 -> 178
+181: DEC tmp4 -> 182 | 183
+182: INC pd -> 181
+183: DEC tmp3 -> 184 | 186
+184: DEC tmp0 -> 185 | 188
+185: INC tmp2 -> 183
+186: INC tmp1 -> 187
+187: DEC tmp2 -> 187 | 178
+188: DEC tmp2 -> 189 | 190
+189: INC tmp0 -> 188
+190: DEC tmp3 -> 190 | 191
+191: DEC pq -> 191 | 192
+192: DEC tmp1 -> 193 | 194
+193: INC pq -> 192
+194: DEC pr -> 194 | 195
+195: DEC tmp0 -> 196 | 197
+196: INC pr -> 195
+197: DEC pr -> 198 | 200
+198: INC pr -> 199
+199: INC pd -> 145
+200: INC P -> 8   ; advance_p
+201: INC N -> 202   ; found_split
+202: INC N -> 5
+203: DEC N -> 203 | 204   ; counterexample
+204: DEC P -> 204 | 205
+205: DEC P2 -> 205 | 206
+206: DEC Q -> 206 | 207
+207: DEC two -> 207 | 208
+208: DEC pd -> 208 | 209
+209: DEC pd2 -> 209 | 210
+210: DEC pq -> 210 | 211
+211: DEC pr -> 211 | 212
+212: HALT

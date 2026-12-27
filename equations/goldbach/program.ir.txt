@@ -1,0 +1,40 @@
+# Goldbach's conjecture: every even integer N >= 4 is the sum of two primes.
+# halts iff the conjecture is false
+
+    set N 4
+next_N:
+    set P 2
+try_p:
+    add P2 P P
+    jlt N P2 counterexample
+    sub Q N P
+    set two 2
+    jlt P two advance_p
+    set pd 2
+prime_loop_0:
+    mul pd2 pd pd
+    jlt P pd2 p_is_prime
+    divmod pq pr P pd
+    jz pr advance_p
+    inc pd
+    goto prime_loop_0
+p_is_prime:
+    set two 2
+    jlt Q two advance_p
+    set pd 2
+prime_loop_2:
+    mul pd2 pd pd
+    jlt Q pd2 found_split
+    divmod pq pr Q pd
+    jz pr advance_p
+    inc pd
+    goto prime_loop_2
+advance_p:
+    inc P
+    goto try_p
+found_split:
+    inc N
+    inc N
+    goto next_N
+counterexample:
+    halt

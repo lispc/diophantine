@@ -1,0 +1,61 @@
+{
+  "version": "0.1.0",
+  "goldbach": {
+    "statement": "Goldbach's conjecture: every even integer N >= 4 is the sum of two primes.",
+    "machine": {
+      "lines": 213,
+      "registers": 14,
+      "inc_lines": 101,
+      "dec_lines": 111
+    },
+    "layer1_exponential": {
+      "unknowns": 498,
+      "equations": 158,
+      "exponential_relations": 2,
+      "dominations": 799
+    },
+    "polynomial_compact": {
+      "equations": 290,
+      "unknowns": 680,
+      "max_equation_degree": 800,
+      "single_polynomial_degree": 1600,
+      "total_terms": 2986
+    },
+    "polynomial_degree8": {
+      "equations": 1886,
+      "unknowns": 2276,
+      "max_equation_degree": 4,
+      "single_polynomial_degree": 8,
+      "total_terms": 6178
+    }
+  },
+  "riemann": {
+    "statement": "The Riemann hypothesis (via the Davis-Matiyasevich-Robinson criterion).",
+    "machine": {
+      "lines": 460,
+      "registers": 26,
+      "inc_lines": 222,
+      "dec_lines": 237
+    },
+    "layer1_exponential": {
+      "unknowns": 1045,
+      "equations": 320,
+      "exponential_relations": 2,
+      "dominations": 1707
+    },
+    "polynomial_compact": {
+      "equations": 452,
+      "unknowns": 1227,
+      "max_equation_degree": 1708,
+      "single_polynomial_degree": 3416,
+      "total_terms": 5806
+    },
+    "polynomial_degree8": {
+      "equations": 3864,
+      "unknowns": 4639,
+      "max_equation_degree": 4,
+      "single_polynomial_degree": 8,
+      "total_terms": 12630
+    }
+  }
+}
